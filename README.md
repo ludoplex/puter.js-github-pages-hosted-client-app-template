@@ -2,8 +2,6 @@
 
 A ready-to-deploy template for building **serverless, cloud-powered applications** using [Puter.js](https://puter.com) and GitHub Pages. No backend required!
 
-[![Deploy to GitHub Pages](https://github.com/ludoplex/puter.js-github-pages-hosted-client-app-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/ludoplex/puter.js-github-pages-hosted-client-app-template/actions/workflows/deploy.yml)
-[![CI](https://github.com/ludoplex/puter.js-github-pages-hosted-client-app-template/actions/workflows/ci.yml/badge.svg)](https://github.com/ludoplex/puter.js-github-pages-hosted-client-app-template/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 ## ✨ What is This?
@@ -11,9 +9,7 @@ A ready-to-deploy template for building **serverless, cloud-powered applications
 This template provides everything you need to create and deploy single-file Puter.js applications to GitHub Pages with zero configuration. It includes:
 
 - 📄 Pre-configured `index.html` with Puter.js integration
-- 🔄 Automated GitHub Pages deployment workflow
-- ✅ CI/CD pipeline for validation
-- 🎉 Automatic milestone promotion system (100, 1K, 10K, 100K+ stars)
+- 🔄 GitHub Pages deployment from the `main` branch, with no workflow file
 - 📚 Comprehensive documentation and examples
 
 ## 🎯 Features Powered by Puter.js
@@ -39,15 +35,14 @@ This template provides everything you need to create and deploy single-file Pute
    ```
 4. Enable GitHub Pages:
    - Go to your repository **Settings** → **Pages**
-   - Under "Source", select **GitHub Actions**
-5. Push to `main` branch - your app will auto-deploy! 🎉
+   - Under "Source", select **Deploy from a branch**, then `main` and `/ (root)`
+5. Push to `main` branch - GitHub publishes your app! 🎉
 
 ### Option 2: Manual Setup
 
 1. Create a new repository on GitHub
 2. Copy `index.html` from this template
-3. Copy `.github/workflows/` directory
-4. Push and enable GitHub Pages (see above)
+3. Push and enable GitHub Pages (see above)
 
 ## 📝 Customization
 
@@ -95,33 +90,13 @@ await puter.auth.signIn();
 const site = await puter.hosting.create('mysite', 'directory');
 ```
 
-## 🔧 GitHub Actions Workflows
+## ✅ Checks
 
-### 1. Deploy to GitHub Pages (`deploy.yml`)
+Run these before you push:
 
-**Trigger**: Push to `main` branch or manual trigger
-
-Automatically deploys your `index.html` to GitHub Pages.
-
-### 2. Continuous Integration (`ci.yml`)
-
-**Trigger**: Push or Pull Request
-
-Validates:
-- HTML syntax
-- Puter.js script presence
-- README existence
-
-### 3. Star Milestone Promotion (`milestone-promotion.yml`)
-
-**Trigger**: Daily check or when starred
-
-When your project reaches 100, 1K, 10K, or 100K stars:
-- Creates a celebration issue
-- Promotes the template repository
-- Acknowledges your community
-
-This helps spread awareness of Puter.js and this template! 🌟
+```bash
+test -f index.html && grep -q "js.puter.com" index.html && echo OK
+```
 
 ## 📖 Examples
 
@@ -218,7 +193,6 @@ This is the recommended approach by the Puter.js team. The CDN is hosted and mai
 - **Puter.js Docs**: https://docs.puter.com/
 - **Puter.js GitHub**: https://github.com/HeyPuter/puter
 - **GitHub Pages Guide**: https://docs.github.com/pages
-- **GitHub Actions Docs**: https://docs.github.com/actions
 
 ## 🤝 Contributing
 
